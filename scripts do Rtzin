@@ -1,0 +1,81 @@
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Scripts 99 Nights in the Forest</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        textarea {
+            width: 80%;
+            height: 100px;
+            font-family: monospace;
+            font-size: 14px;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h1>scripts 99 nights in the forest🔦</h1>
+
+<p>loadstring(game:HttpGet("https://raw.githubusercontent.com/H4xScripts/Loader/refs/heads/main/loader.lua", true))()</p>
+
+<!-- Área de texto para mostrar o código que será copiado -->
+<textarea id="code" readonly>loadstring(game:HttpGet("https://raw.githubusercontent.com/H4xScripts/Loader/refs/heads/main/loader.lua", true))()</textarea>
+
+<!-- Botão para copiar o código -->
+<button onclick="copiarParaClipboard()">Copiar</button>
+
+<script>
+    function copiarParaClipboard() {
+        const textarea = document.getElementById('code');
+        textarea.select();
+        textarea.setSelectionRange(0, 99999); // Para dispositivos móveis
+        try {
+            const sucesso = document.execCommand('copy');
+            if (sucesso) {
+                alert('Código copiado para a área de transferência!');
+            } else {
+                alert('Falha ao copiar o código.');
+            }
+        } catch (err) {
+            // Alternativa moderna
+            navigator.clipboard.writeText(textarea.value).then(() => {
+                alert('Código copiado para a área de transferência!');
+            }, () => {
+                alert('Falha ao copiar o código.');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
